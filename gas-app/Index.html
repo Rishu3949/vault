@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COSMOS | Founder's Office</title>
+  <?!= include('Styles'); ?>
+</head>
+<body>
+  <div id="app-root" class="app-shell">
+    <!-- Instant first-paint loading skeleton before single-call RPC completes -->
+    <div id="boot-screen" class="boot-screen">
+      <div class="boot-card">
+        <div class="brand-mark lg" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h1 style="margin:0 0 6px;font-size:22px;letter-spacing:-0.02em">COSMOS</h1>
+        <p class="muted" style="margin:0">Verifying Google identity &amp; loading private Founder's Office workspace...</p>
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top RPC Progress Bar -->
+  <div id="rpc-progress-bar" class="rpc-bar hidden"></div>
+
+  <!-- Global Operation Loader Overlay -->
+  <div id="global-loader" class="loader-backdrop hidden" role="status" aria-live="polite" aria-busy="true">
+    <div class="loader-card">
+      <div class="loader-ring"></div>
+      <div id="global-loader-title" class="loader-title">Processing...</div>
+      <div id="global-loader-sub" class="loader-sub">Please wait a moment</div>
+      <div class="loader-track">
+        <div id="global-loader-fill" class="loader-fill indeterminate"></div>
+      </div>
+      <div id="global-loader-pct" class="loader-pct hidden">0%</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) VaultUI.closeModal()">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Dialog</h3>
+        <button type="button" class="icon-btn" onclick="VaultUI.closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <?!= include('AppScript'); ?>
+</body>
+</html>
+
